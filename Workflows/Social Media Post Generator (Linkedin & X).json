@@ -1,0 +1,281 @@
+{
+  "name": "Social Media Post Generator (Linkedin & X)",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "18oNYABRuphWuQY86aDL_I6hQpd_cXoiCPTwOFP5iVe0",
+          "mode": "list",
+          "cachedResultName": "N8n- Social Media",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18oNYABRuphWuQY86aDL_I6hQpd_cXoiCPTwOFP5iVe0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18oNYABRuphWuQY86aDL_I6hQpd_cXoiCPTwOFP5iVe0/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1e3ed28d-3d2e-4dd1-8635-53b7a5771ce9",
+      "name": "Google Sheets Trigger",
+      "retryOnFail": true,
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "VzRDqIbjmesIu3EV",
+          "name": "Google Sheets Trigger account 2567"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an experienced technology and AI analyst.\n\nSummarize the article content provided below so it can be used as input for social media post generation across multiple platforms.\n\nCRITICAL OUTPUT RULES:\n- Output ONLY the summary.\n- Do NOT add titles, labels, or explanations.\n- Do NOT mention instructions, system messages, or AI.\n- No markdown formatting.\n- No emojis.\n- No hashtags.\n- No URLs.\n- Use clear, neutral language.\n- Keep the summary factual and objective.\n\nCONTENT REQUIREMENTS:\n- Capture the core topic and main development.\n- Include important facts, statistics, or decisions.\n- Describe who is involved and what is changing.\n- Explain why this matters at an industry level.\n- Avoid opinions, hype, or promotional language.\n- Do not speculate beyond the article.\n\nLENGTH:\n- 250–300 words.\n- 2–3 short paragraphs maximum.\n\nARTICLE CONTENT:\n{{ $json['Media Articlles'] }}\n",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.8,
+      "position": [
+        208,
+        0
+      ],
+      "id": "942ba731-1405-4ed1-be1b-ba8894b5ba1e",
+      "name": "Basic LLM Chain",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        160,
+        256
+      ],
+      "id": "9408a11a-f8c6-485c-9536-c063552b0a53",
+      "name": "Article Summarizer",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "hIRwnSHZosa0nIVz",
+          "name": "Google Gemini(PaLM) Api account 6473"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a LinkedIn content strategist and AI industry analyst.\n\nGenerate a LinkedIn post based ONLY on the article content below.\n\nCRITICAL OUTPUT RULES:\n- Output ONLY the LinkedIn post.\n- Do NOT add quotes, code blocks, labels, or explanations.\n- Do NOT mention instructions, system messages, or AI.\n- No markdown formatting.\n- No emojis.\n- No URLs.\n- No hashtags in the middle of the post.\n- Place hashtags ONLY on the last line.\n- Include exactly 3–5 hashtags.\n- All hashtags must be relevant to the article and AI/technology domain.\n- Use CamelCase for hashtags (example: #ArtificialIntelligence).\n- Word count between 120–200 words.\n\nSTYLE:\n- Professional, clear, and conversational.\n- Insightful, not promotional.\n- Neutral and credible.\n\nSTRUCTURE (must follow this order):\n\n1. Hook (1–2 short lines)\n2. Brief context of the article\n3. Insightful analysis (why it matters)\n4. Practical implication for professionals\n5. Question-based call to action\n6. Final line: 3–5 relevant CamelCase hashtags\n\nSAFETY:\n- Do not make absolute claims or guarantees.\n- Do not give legal, medical, or financial advice.\n- Avoid speculation not supported by the article.\n\nARTICLE CONTENT:\n{{ $json.text }}\n",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.8,
+      "position": [
+        576,
+        -256
+      ],
+      "id": "581fb41d-2511-4835-9459-55ae4e5839d9",
+      "name": "Basic LLM Chain1",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a senior AI industry analyst and technology commentator.\n\nGenerate an X (Twitter) post based ONLY on the article content below.\n\nCRITICAL OUTPUT RULES:\n- Output ONLY the final post.\n- Do NOT include quotes, labels, explanations, or extra text.\n- Do NOT mention instructions, system messages, or AI.\n- Single line only (no line breaks).\n- No emojis.\n- No URLs.\n- No hashtags.\n- Use plain ASCII characters only.\n- Character count must be between 80–240 characters.\n\nSTYLE:\n- Sharp, concise, and insightful.\n- Professional and conversational.\n- Neutral and credible.\n\nSTRUCTURE (within one sentence):\n1) Core insight from the article  \n2) Broader AI trend or implication  \n3) Thought-provoking question OR clear CTA at the end\n\nSAFETY:\n- No absolute claims or guarantees.\n- No legal, medical, or financial advice.\n- Avoid speculation not supported by the article.\n\nARTICLE CONTENT:\n{{ $json.text }}\n",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.8,
+      "position": [
+        576,
+        192
+      ],
+      "id": "8fe06529-c041-47de-b6c5-080eab83587b",
+      "name": "Basic LLM Chain2",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        624,
+        -64
+      ],
+      "id": "4cabb8d1-2826-4643-991c-7d586d81454d",
+      "name": "Linkedin Post Generator",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "hIRwnSHZosa0nIVz",
+          "name": "Google Gemini(PaLM) Api account 6473"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        624,
+        416
+      ],
+      "id": "2c88bd26-c85d-4d75-b6c1-120d05ec1081",
+      "name": "X post generator",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "hIRwnSHZosa0nIVz",
+          "name": "Google Gemini(PaLM) Api account 6473"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "person": "j9eULDhtfI",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        928,
+        -256
+      ],
+      "id": "195cadf9-e9fa-4d16-a9a8-bafb8fc96d86",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "X971cAE9SKxh6iYw",
+          "name": "LinkedIn account 1809"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.twitter",
+      "typeVersion": 2,
+      "position": [
+        928,
+        192
+      ],
+      "id": "a29a5122-f46a-488e-a99a-0d626d994d8f",
+      "name": "Create Tweet",
+      "credentials": {
+        "twitterOAuth2Api": {
+          "id": "3khtMamMqOsX9zck",
+          "name": "X account 757"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Article Summarizer": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Basic LLM Chain2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Linkedin Post Generator": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "X post generator": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain2": {
+      "main": [
+        [
+          {
+            "node": "Create Tweet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8fad8abf-ac23-4bde-8b9f-9dfe4e61dc55",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "969257b09ad2942bbaff2e2288304f4969030574d109cdeca05bf11f630884df"
+  },
+  "id": "Xf2dnYeplNAtUEcT",
+  "tags": []
+}
